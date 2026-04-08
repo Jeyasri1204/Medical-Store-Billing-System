@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Add Medicine</title>
+</head>
+<body>
+
+<h2>Add Medicine</h2>
+
+<input id="name" placeholder="Name"><br>
+<input id="price" placeholder="Price"><br>
+<input id="qty" placeholder="Quantity"><br>
+<input id="exp" placeholder="Expiry (YYYY-MM-DD)"><br><br>
+
+<button onclick="addMed()">Add Medicine</button>
+
+<script>
+async function addMed() {
+  await fetch("http://localhost:3000/add-medicine", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      name: name.value,
+      price: price.value,
+      quantity: qty.value,
+      expiry: exp.value
+    })
+  });
+
+  alert("Medicine Added ✅");
+}
+</script>
+
+</body>
+</html>
